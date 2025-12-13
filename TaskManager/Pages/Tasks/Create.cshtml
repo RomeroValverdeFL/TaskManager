@@ -1,0 +1,47 @@
+﻿@page
+@using TaskManager.Web.Pages.Tasks
+@model CreateModel
+@{
+    ViewData["Title"] = "Nueva tarea";
+}
+
+<div class="form-container">
+    <div class="form-title">Nueva tarea</div>
+
+    <form id="taskForm">
+        @Html.AntiForgeryToken()
+        <div class="form-grid">
+
+            <div class="form-group full">
+                <label asp-for="Task.Title">Título</label>
+                <input asp-for="Task.Title" />
+                <span asp-validation-for="Task.Title"></span>
+            </div>
+
+            <div class="form-group full">
+                <label asp-for="Task.Description">Descripción</label>
+                <textarea asp-for="Task.Description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.DueDate">Fecha de vencimiento</label>
+                <input type="date"
+                       asp-for="Task.DueDate"
+                       min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.AssignedUser">Usuario Asignado</label>
+                <input asp-for="Task.AssignedUser" />
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="button" id="btnSave">Guardar</button>
+        </div>
+    </form>
+</div>
+@section Scripts {
+    <script src="~/js/site.js"></script>
+}

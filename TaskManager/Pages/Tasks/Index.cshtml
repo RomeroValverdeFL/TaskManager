@@ -1,0 +1,50 @@
+﻿@page
+@model IndexModel
+@using TaskManager.Domain.Enums
+@using TaskManager.Web.Pages.Tasks
+@using TaskManager.Web.Extensions
+
+
+<div class="page-container">
+<h1 class="page-title">Gestor de Tareas</h1>
+
+<div class="status-filters">
+    <a asp-page="./Index" class="filter-bubble">Todas</a>
+    <a asp-page="./Index" asp-route-StatusFilter="Pending" class="filter-bubble pending">Pendientes</a>
+    <a asp-page="./Index" asp-route-StatusFilter="InProgress" class="filter-bubble progress">En progreso</a>
+    <a asp-page="./Index" asp-route-StatusFilter="Completed" class="filter-bubble completed">Completadas</a>
+</div>
+
+<div class="task-grid">
+    @foreach (var task in Model.Tasks)
+    {
+        <div class="task-card status-@task.Status.ToString().ToLower()">
+
+            <div class="task-header">
+                <h3>@task.Title</h3>
+                    <span class="task-status">
+                        @task.Status.ToSpanish()
+                    </span>
+                </div>
+
+            <p class="task-description">
+                @task.Description
+            </p>
+
+            <div class="task-meta">
+                <span><strong>Asignado a:</strong> @task.AssignedUser</span>
+                <span><strong>Vence:</strong> @task.DueDate?.ToString("dd/MM/yyyy")</span>
+            </div>
+
+            <div class="task-actions">
+
+                <a asp-page="./Edit" asp-route-id="@task.Id" class="btn-edit">
+                    Editar
+                </a>
+            </div>
+        </div>
+    }
+</div>
+</div>
+
+<script src="~/js/site.js"></script>
