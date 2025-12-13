@@ -1,0 +1,55 @@
+﻿@page "{id:guid}"
+@model EditModel
+@using TaskManager.Domain.Enums
+@using TaskManager.Web.Pages.Tasks
+@using TaskManager.Web.Extensions
+
+
+<div class="form-container">
+    <div class="form-title">Editar tarea</div>
+
+    <form method="post" id="taskForm" class="task-form">
+        <div class="form-grid">
+
+
+            <input type="hidden" asp-for="Task.Id" />
+
+            <div class="form-group">
+                <label asp-for="Task.Title"></label>
+                <input asp-for="Task.Title" />
+                <span asp-validation-for="Task.Title"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.Description"></label>
+                <textarea asp-for="Task.Description"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.DueDate">Fecha de vencimiento</label>
+                <input asp-for="Task.DueDate" type="date" />
+                <span asp-validation-for="Task.DueDate"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.AssignedUser">Asignado a</label>
+                <input asp-for="Task.AssignedUser" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Task.Status">Estado</label>
+                <select asp-for="Task.Status">
+                    @foreach (EnumTaskStatus status in Enum.GetValues(typeof(EnumTaskStatus)))
+                    {
+                        <option value="@status">@status.ToSpanish()</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Guardar cambios</button>
+            <a asp-page="./Index" class="btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+

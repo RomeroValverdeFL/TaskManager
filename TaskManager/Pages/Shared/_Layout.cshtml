@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TaskManager</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-header">
+        <nav class="nav">
+            <a class="logo" asp-page="/Tasks/Index">TaskManager</a>
+            <a asp-page="/Tasks/Index">Tareas</a>
+            <a asp-page="/Tasks/Create">Nueva tarea</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        © 2025 - TaskManager
+    </footer>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
