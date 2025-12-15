@@ -9,7 +9,6 @@
 
         const formData = new FormData(form);
 
-        // 🔥 Obtener token antiforgery
         const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
 
         const response = await fetch(window.location.pathname, {
