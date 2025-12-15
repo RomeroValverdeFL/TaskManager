@@ -7,18 +7,20 @@ using TaskManager.Web.Pages.Tasks;
 using Xunit;
 using Moq;
 using System;
+using TaskManager.Application.Services;
+using TaskManager.Application.DTOs;
 
 namespace TaskManager.Tests.Pages.Tasks
 {
     public class EditModelTests
     {
-        private readonly Mock<ITaskRepository> _taskRepositoryMock;
+        private readonly Mock<ITaskService> _service;
         private readonly EditModel _editModel;
 
         public EditModelTests()
         {
-            _taskRepositoryMock = new Mock<ITaskRepository>();
-            _editModel = new EditModel(_taskRepositoryMock.Object);
+            _service = new Mock<ITaskService>();
+            _editModel = new EditModel(_service.Object);
         }
 
         [Fact]
@@ -26,14 +28,14 @@ namespace TaskManager.Tests.Pages.Tasks
         {
             // Arrange
             var taskId = Guid.NewGuid();
-            var task = new TaskItem
+            var task = new TaskDto
             {
                 Id = taskId,
                 Title = "Test",
                 Status = EnumTaskStatus.Pending
             };
 
-            _taskRepositoryMock
+            _service
                 .Setup(r => r.GetById(taskId))
                 .Returns(task);
 
@@ -51,9 +53,9 @@ namespace TaskManager.Tests.Pages.Tasks
             // Arrange
             var taskId = Guid.NewGuid();
 
-            _taskRepositoryMock
+            _service
                 .Setup(r => r.GetById(taskId))
-                .Returns((TaskItem?)null);
+                .Returns((TaskDto?)null);
 
             // Act
             var result = _editModel.OnGet(taskId);
@@ -66,7 +68,7 @@ namespace TaskManager.Tests.Pages.Tasks
         public void OnPost_WhenDueDateIsInPast_ShouldReturnPageWithModelError()
         {
             // Arrange
-            _editModel.Task = new TaskItem
+            _editModel.Task = new TaskDto
             {
                 Id = Guid.NewGuid(),
                 Title = "Task",
@@ -85,7 +87,7 @@ namespace TaskManager.Tests.Pages.Tasks
         public void OnPost_WhenModelIsValid_ShouldUpdateTaskAndRedirect()
         {
             // Arrange
-            var task = new TaskItem
+            var task = new TaskDto
             {
                 Id = Guid.NewGuid(),
                 Title = "Valid Task",
@@ -99,7 +101,7 @@ namespace TaskManager.Tests.Pages.Tasks
             var result = _editModel.OnPost();
 
             // Assert
-            _taskRepositoryMock.Verify(r => r.Update(task), Times.Once);
+            _service.Verify(r => r.Update(task), Times.Once);
             Assert.IsType<RedirectToPageResult>(result);
         }
     }
