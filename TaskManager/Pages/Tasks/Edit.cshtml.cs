@@ -1,25 +1,25 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using TaskManager.Domain.Entities;
-using TaskManager.Domain.Interfaces;
+using TaskManager.Application.DTOs;
+using TaskManager.Application.Services;
 
 namespace TaskManager.Web.Pages.Tasks
 {
     public class EditModel : PageModel
     {
-        private readonly ITaskRepository _taskRepository;
+        private readonly ITaskService _service;
 
-        public EditModel(ITaskRepository taskRepository)
+        public EditModel(ITaskService service)
         {
-            _taskRepository = taskRepository;
+            _service = service;
         }
 
         [BindProperty]
-        public TaskItem Task { get; set; } = default!;
+        public TaskDto Task { get; set; } = default!;
 
         public IActionResult OnGet(Guid id)
         {
-            var task = _taskRepository.GetById(id);
+            var task = _service.GetById(id);
             if (task == null)
                 return NotFound();
 
@@ -37,7 +37,7 @@ namespace TaskManager.Web.Pages.Tasks
             if (!ModelState.IsValid)
                 return Page();
 
-            _taskRepository.Update(Task);
+            _service.Update(Task);
             return RedirectToPage("./Index");
         }
     }
