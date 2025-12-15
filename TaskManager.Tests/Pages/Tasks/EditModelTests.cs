@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc;
-using TaskManager.Domain.Entities;
 using TaskManager.Domain.Enums;
-using TaskManager.Domain.Interfaces;
 using TaskManager.Web.Pages.Tasks;
 using Xunit;
 using Moq;

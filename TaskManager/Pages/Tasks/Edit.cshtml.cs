@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TaskManager.Application.DTOs;
 using TaskManager.Application.Services;
-using TaskManager.Domain.Entities;
-using TaskManager.Domain.Interfaces;
 
 namespace TaskManager.Web.Pages.Tasks
 {
